@@ -19,7 +19,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0e0d0b" />
 <link rel="alternate" type="application/rss+xml" title="ExeBrowser — new games and posts" href="/feed.xml" />
-<link rel="stylesheet" href="/style.css?v=44" />
+<link rel="stylesheet" href="/style.css?v=45" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C8C4TZC5F1" crossorigin="anonymous"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -92,7 +92,7 @@
 <header>
   <div class="brand">
     <span class="logo" aria-hidden="true">▶_</span>
-    <h1>ExeBrowser</h1>
+    <p class="site-name">ExeBrowser</p>
   </div>
   <p class="tagline">Run Windows <code>.exe</code> files in your browser. No install. No upload. Just WebAssembly + Wine.</p>
   <nav class="site-nav" aria-label="Primary">
@@ -112,7 +112,7 @@
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/run/">App guides</a> › FileZilla: can't connect</nav>
 
   <section class="card">
-    <h2>Why FileZilla doesn't work in a browser (and what to use instead) <span class="verdict bad">Can't connect — no network in the sandbox</span></h2>
+    <h1>Why FileZilla doesn't work in a browser (and what to use instead) <span class="verdict bad">Can't connect — no network in the sandbox</span></h1>
     <p class="muted small" style="margin-top:0.25rem;">Guide updated July 2026 · Tested with Wine 1.7.55 (Win32) + WebAssembly</p>
     <p>Short version: <strong>no, you can't usefully run FileZilla in the browser</strong> — and we'd rather tell you that up front than waste your time. FileZilla is a fantastic, free, open-source FTP/SFTP/FTPS client, but it exists to do exactly one thing: open network connections to remote servers. ExeBrowser runs real Win32 programs on Boxedwine (Wine 1.7.55 + a 32-bit x86 emulator compiled to WebAssembly), and that sandbox has <strong>no real outbound networking</strong>. An FTP client with no network is a window with nothing behind it.</p><p>This page exists because people <em>do</em> search for "FileZilla online" and "FileZilla without install," and you deserve a straight answer plus a working alternative — not a fake "launch" button that spins forever.</p>
 

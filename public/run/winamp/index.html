@@ -19,7 +19,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0e0d0b" />
 <link rel="alternate" type="application/rss+xml" title="ExeBrowser — new games and posts" href="/feed.xml" />
-<link rel="stylesheet" href="/style.css?v=44" />
+<link rel="stylesheet" href="/style.css?v=45" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C8C4TZC5F1" crossorigin="anonymous"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -92,7 +92,7 @@
 <header>
   <div class="brand">
     <span class="logo" aria-hidden="true">▶_</span>
-    <h1>ExeBrowser</h1>
+    <p class="site-name">ExeBrowser</p>
   </div>
   <p class="tagline">Run Windows <code>.exe</code> files in your browser. No install. No upload. Just WebAssembly + Wine.</p>
   <nav class="site-nav" aria-label="Primary">
@@ -112,7 +112,7 @@
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/run/">App guides</a> › Winamp guide</nav>
 
   <section class="card">
-    <h2>Can you run classic Winamp in your browser? <span class="verdict partial">Partial — UI yes, audio is iffy</span></h2>
+    <h1>Can you run classic Winamp in your browser? <span class="verdict partial">Partial — UI yes, audio is iffy</span></h1>
     <p class="muted small" style="margin-top:0.25rem;">Guide updated July 2026 · Runs via Wine 1.7.55 (Win32) + WebAssembly · Requires your own copy</p>
     <p><em>Winamp</em> — the player that really whipped the llama's behind — is one of the most nostalgic pieces of late-90s Windows software there is, and this guide covers what happens when you load your own copy here (Winamp's freeware license doesn't let us host it). The classic 2.x and early 5.x builds are small native Win32 programs, so the skinned interface, playlist editor, and equalizer all load under browser-based Wine. Audio playback is the catch: it routes through the emulated Web Audio path, and Winamp's output plugins don't always cooperate. Treat this as a fun nostalgia trip more than a reliable everyday music player.</p>
 

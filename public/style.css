@@ -49,8 +49,9 @@ header {
   letter-spacing: -0.05em;
 }
 
-header h1 {
+header h1, header .site-name {
   margin: 0;
+  font-weight: 700;
   font-size: 2.4rem;
   letter-spacing: -0.02em;
   color: var(--fg);
@@ -126,7 +127,7 @@ main {
 .card.disabled { opacity: 0.45; pointer-events: none; }
 .card.disabled .primary { cursor: not-allowed; }
 
-h2 {
+h2, main h1 {
   margin: 0 0 0.75rem;
   font-size: 1.2rem;
   color: var(--fg);
@@ -533,9 +534,9 @@ footer {
 
 @media (max-width: 540px) {
   header { padding: 1.5rem 1rem 1rem; }
-  header h1 { font-size: 1.8rem; }
+  header h1, header .site-name { font-size: 1.8rem; }
   .card { padding: 1.1rem; }
-  h2 { font-size: 1.05rem; }
+  h2, main h1 { font-size: 1.05rem; }
   .embed-play { font-size: 1.05rem; padding: 0.8em 1.4em; }
 }
 
@@ -1187,11 +1188,12 @@ body.dos-playing { overflow: hidden; }
    the same heading is long enough that flex squeezes it to a narrow column and
    breaks it mid-word ("プレ / イ"). Let the row wrap instead of compressing
    the title. */
-:lang(ja) h2, :lang(zh-CN) h2 {
+:lang(ja) h2, :lang(zh-CN) h2, :lang(ja) main h1, :lang(zh-CN) main h1 {
   flex-wrap: wrap;
   align-items: flex-start;
 }
-:lang(ja) h2 > :first-child, :lang(zh-CN) h2 > :first-child {
+:lang(ja) h2 > :first-child, :lang(zh-CN) h2 > :first-child,
+:lang(ja) main h1 > :first-child, :lang(zh-CN) main h1 > :first-child {
   flex: 1 1 100%;
 }
 

@@ -19,7 +19,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0e0d0b" />
 <link rel="alternate" type="application/rss+xml" title="ExeBrowser — new games and posts" href="/feed.xml" />
-<link rel="stylesheet" href="/style.css?v=44" />
+<link rel="stylesheet" href="/style.css?v=45" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C8C4TZC5F1" crossorigin="anonymous"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -92,7 +92,7 @@
 <header>
   <div class="brand">
     <span class="logo" aria-hidden="true">▶_</span>
-    <h1>ExeBrowser</h1>
+    <p class="site-name">ExeBrowser</p>
   </div>
   <p class="tagline">Run Windows <code>.exe</code> files in your browser. No install. No upload. Just WebAssembly + Wine.</p>
   <nav class="site-nav" aria-label="Primary">
@@ -112,7 +112,7 @@
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/run/">App guides</a> › Paint.NET: won't run</nav>
 
   <section class="card">
-    <h2>Why Paint.NET doesn't run in a browser (and what to use instead) <span class="verdict bad">Won't run — needs the .NET Framework</span></h2>
+    <h1>Why Paint.NET doesn't run in a browser (and what to use instead) <span class="verdict bad">Won't run — needs the .NET Framework</span></h1>
     <p class="muted small" style="margin-top:0.25rem;">Guide updated July 2026 · Tested with Wine 1.7.55 (Win32) + WebAssembly</p>
     <p><em>Paint.NET</em> is the much-loved free Windows image editor — layers, an undo history, plugins, and a clean interface that sits neatly between MS Paint and Photoshop. We'll be straight with you: it does <strong>not</strong> run under browser-based Wine, and the reason is structural, not a bug we can patch. Paint.NET is built on Microsoft's <strong>.NET Framework</strong> — even the old 3.x builds need .NET 3.5 SP1, and 4.x/5.x pile on more — and ExeBrowser's runtime is Wine 1.7.55 on a 32-bit x86 emulator with no .NET Framework installed and no practical way to install one. So this page is an honest "why not," plus a layered editor that genuinely <em>does</em> work in the browser.</p>
 

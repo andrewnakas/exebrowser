@@ -19,7 +19,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0e0d0b" />
 <link rel="alternate" type="application/rss+xml" title="ExeBrowser — new games and posts" href="/feed.xml" />
-<link rel="stylesheet" href="/style.css?v=44" />
+<link rel="stylesheet" href="/style.css?v=45" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C8C4TZC5F1" crossorigin="anonymous"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -93,7 +93,7 @@
 <header>
   <div class="brand">
     <span class="logo" aria-hidden="true">▶_</span>
-    <h1>ExeBrowser</h1>
+    <p class="site-name">ExeBrowser</p>
   </div>
   <p class="tagline">Run Windows <code>.exe</code> files in your browser. No install. No upload. Just WebAssembly + Wine.</p>
   <nav class="site-nav" aria-label="Primary">
@@ -113,7 +113,7 @@
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/run/">App guides</a> › Run PuTTY</nav>
 
   <section class="card">
-    <h2>PuTTY in your browser: the UI runs, SSH can't connect <span class="verdict partial">Partial — the UI launches, but SSH/telnet can't connect in-browser</span></h2>
+    <h1>PuTTY in your browser: the UI runs, SSH can't connect <span class="verdict partial">Partial — the UI launches, but SSH/telnet can't connect in-browser</span></h1>
     <p class="muted small" style="margin-top:0.25rem;">Guide updated July 2026 · Runs via Wine 1.7.55 (Win32) + WebAssembly</p>
     <p><strong>PuTTY</strong> is the classic free, open-source SSH, telnet and serial client for Windows — a single tiny <code>.exe</code> with no installer — and it launches here in one click, with one big caveat: the UI runs, but live SSH and telnet connections can't be made from a browser tab. As a clean 32-bit Win32 program it <em>launches</em> beautifully in ExeBrowser: you get the real configuration dialog, saved-session list, and terminal window, all running on Wine + WebAssembly with nothing to install. The honest catch is networking. A browser tab is sandboxed and cannot open raw TCP sockets, and Boxedwine's emulated socket layer is incomplete, so PuTTY can show you everything <em>up to</em> the moment it tries to reach an SSH server — and then the connection will fail. Treat this page as a way to explore the real PuTTY interface, not as a working remote terminal.</p>
 

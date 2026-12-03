@@ -19,7 +19,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0e0d0b" />
 <link rel="alternate" type="application/rss+xml" title="ExeBrowser — new games and posts" href="/feed.xml" />
-<link rel="stylesheet" href="/style.css?v=44" />
+<link rel="stylesheet" href="/style.css?v=45" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C8C4TZC5F1" crossorigin="anonymous"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -92,7 +92,7 @@
 <header>
   <div class="brand">
     <span class="logo" aria-hidden="true">▶_</span>
-    <h1>ExeBrowser</h1>
+    <p class="site-name">ExeBrowser</p>
   </div>
   <p class="tagline">Run Windows <code>.exe</code> files in your browser. No install. No upload. Just WebAssembly + Wine.</p>
   <nav class="site-nav" aria-label="Primary">
@@ -112,7 +112,7 @@
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/run/">App guides</a> › VLC: playback fails</nav>
 
   <section class="card">
-    <h2>Why VLC doesn't work well in a browser (and what to use instead) <span class="verdict bad">Open-source &amp; legal, but video playback won't work well</span></h2>
+    <h1>Why VLC doesn't work well in a browser (and what to use instead) <span class="verdict bad">Open-source &amp; legal, but video playback won't work well</span></h1>
     <p class="muted small" style="margin-top:0.25rem;">Guide updated July 2026 · Tested with Wine 1.7.55 (Win32) + WebAssembly</p>
     <p><strong>VLC media player</strong> is the legendary open-source player that opens almost any video or audio file. It's free, GPL-licensed, and completely legal to run anywhere — but here's the honest part: ExeBrowser emulates a 32-bit x86 CPU inside WebAssembly at roughly 10–40% of native speed, with <em>no</em> GPU video acceleration. VLC is built to decode and push pixels fast, so even when the interface loads, actual playback tends to stutter, tear, or fail outright. This page exists to set expectations truthfully and point you at what really works.</p>
 

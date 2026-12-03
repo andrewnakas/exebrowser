@@ -138,9 +138,33 @@ const missingAnchor = [];
 const UNBLOCKED_CARD =
   `      <li><a class="link-card" href="/unblocked/"><span class="lc-title">Games that need nothing installed</span><span class="lc-desc">The full list of titles that run on a locked-down school or work network.</span></a></li>`;
 
+// Every template opens with <h1>ExeBrowser</h1> in the site header, which made
+// the brand the H1 of every page and left each page's real subject (the first
+// <h2> in <main>: "Play DOOM online…", "What is an .exe file?") as an h2.
+// Search engines read the H1 as the page's topic, so: demote the brand to a
+// <p class="site-name"> (styled exactly like the old header h1 in style.css)
+// and promote that first <h2> to the page's <h1>. Homepages keep the brand as
+// their H1. Guarded on the brand H1 being present, so a second run is a no-op.
+const BRAND_H1 = "<h1>ExeBrowser</h1>";
+const BRAND_P = '<p class="site-name">ExeBrowser</p>';
+const HOME_RE = /^(?:[a-z]{2}(?:-[A-Z]{2})?\/)?index\.html$/;
+let headingFixed = 0;
+
 for (const { abs, label } of htmlFiles(ROOT)) {
   let html = readFileSync(abs, "utf8");
   const before = html;
+
+  // ── 0. Topic heading becomes the H1 ──────────────────────────────────────
+  if (!HOME_RE.test(label) && html.includes(BRAND_H1) && (html.match(/<h1[\s>]/g) || []).length === 1) {
+    const mainAt = html.search(/<main[\s>]/);
+    const h2At = mainAt < 0 ? -1 : html.indexOf("<h2", mainAt);
+    const endAt = h2At < 0 ? -1 : html.indexOf("</h2>", h2At);
+    if (endAt > 0) {
+      html = html.slice(0, h2At) + "<h1" + html.slice(h2At + 3, endAt) + "</h1>" + html.slice(endAt + 5);
+      html = html.replace(BRAND_H1, BRAND_P);
+      headingFixed++;
+    }
+  }
 
   // ── 1. Feed discovery link ───────────────────────────────────────────────
   if (html.includes("application/rss+xml")) {
@@ -470,7 +494,7 @@ for (const { abs, label } of htmlFiles(ROOT)) {
 }
 
 console.log(
-  `injected: feed link into ${feedAdded} page(s) (${feedSkipped} already had it), ` +
+  `injected: topic H1 onto ${headingFixed} page(s), feed link into ${feedAdded} page(s) (${feedSkipped} already had it), ` +
   `manifest into ${manifestAdded}, pwa.js into ${pwaAdded}, ` +
   `hreflang into ${hreflangAdded} page(s), /unblocked/ card onto ${unblockedAdded} page(s), /embed/ footer link onto ${embedFooterAdded} page(s), EXE viewer footer link onto ${inspectorFooterAdded} page(s), DOS emulator footer link onto ${dosFooterAdded} page(s), related-projects footer line onto ${relatedFooterAdded} page(s), play-events into ${playAdded} page(s), ` +
   `metadata synced onto ${metaSynced.size} hand-maintained page(s), ` +
