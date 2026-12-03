@@ -19,7 +19,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0e0d0b" />
 <link rel="alternate" type="application/rss+xml" title="ExeBrowser — new games and posts" href="/feed.xml" />
-<link rel="stylesheet" href="/style.css?v=44" />
+<link rel="stylesheet" href="/style.css?v=45" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C8C4TZC5F1" crossorigin="anonymous"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -92,7 +92,7 @@
 <header>
   <div class="brand">
     <span class="logo" aria-hidden="true">▶_</span>
-    <h1>ExeBrowser</h1>
+    <p class="site-name">ExeBrowser</p>
   </div>
   <p class="tagline">Run Windows <code>.exe</code> files in your browser. No install. No upload. Just WebAssembly + Wine.</p>
   <nav class="site-nav" aria-label="Primary">
@@ -112,7 +112,7 @@
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/run/">App guides</a> › Dia guide</nav>
 
   <section class="card">
-    <h2>Can you run Dia Diagram Editor in your browser? <span class="verdict partial">Partial — loads, but heavy GTK app starts slowly</span></h2>
+    <h1>Can you run Dia Diagram Editor in your browser? <span class="verdict partial">Partial — loads, but heavy GTK app starts slowly</span></h1>
     <p class="muted small" style="margin-top:0.25rem;">Guide updated July 2026 · Runs via Wine 1.7.55 (Win32) + WebAssembly · Requires your own copy</p>
     <p><em>Dia</em> is a free, open-source diagram editor — the classic GPL alternative to Microsoft Visio — and this guide covers loading your own installed copy and running it in a browser tab. It draws flowcharts, network diagrams, UML, ER models, circuits, and more from a big palette of ready-made shapes. The Windows build is a 32-bit GTK+ application, which is good news for compatibility (no DirectX, no 64-bit, no modern .NET) but also a caveat: GTK apps drag a large stack of DLLs and image loaders behind them, so under browser-based Wine you should expect a <strong>slow first launch</strong> and somewhat sluggish redraws. Once it's up, basic diagramming generally works. Set this honestly: it runs, but it is not as snappy as a plain Win32 tool like Notepad.</p>
 

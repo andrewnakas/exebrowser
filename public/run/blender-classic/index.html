@@ -19,7 +19,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0e0d0b" />
 <link rel="alternate" type="application/rss+xml" title="ExeBrowser — new games and posts" href="/feed.xml" />
-<link rel="stylesheet" href="/style.css?v=44" />
+<link rel="stylesheet" href="/style.css?v=45" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C8C4TZC5F1" crossorigin="anonymous"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -92,7 +92,7 @@
 <header>
   <div class="brand">
     <span class="logo" aria-hidden="true">▶_</span>
-    <h1>ExeBrowser</h1>
+    <p class="site-name">ExeBrowser</p>
   </div>
   <p class="tagline">Run Windows <code>.exe</code> files in your browser. No install. No upload. Just WebAssembly + Wine.</p>
   <nav class="site-nav" aria-label="Primary">
@@ -112,7 +112,7 @@
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/run/">App guides</a> › Blender: won't run</nav>
 
   <section class="card">
-    <h2>Why Blender doesn't run in a browser (and what to use instead) <span class="verdict bad">Won't work — 3D viewport needs OpenGL</span></h2>
+    <h1>Why Blender doesn't run in a browser (and what to use instead) <span class="verdict bad">Won't work — 3D viewport needs OpenGL</span></h1>
     <p class="muted small" style="margin-top:0.25rem;">Guide updated July 2026 · Tested with Wine 1.7.55 (Win32) + WebAssembly</p>
     <p><strong>Blender</strong> is the legendary free, open-source 3D suite — modeling, animation, rendering, the works. It is GPL-licensed, so there is no legal problem running or sharing it. The problem is technical, and we'd rather be straight with you: <strong>Blender's entire interface is drawn with OpenGL</strong>, and ExeBrowser's runtime (Boxedwine = Wine 1.7.55 + a 32-bit x86 CPU emulated in WebAssembly) has <strong>no hardware 3D acceleration</strong>. Even the oldest "classic" builds like 2.49b expect a real OpenGL surface to draw their viewport and menus. So while the <code>blender.exe</code> process may start, you should expect a black or garbled window, a crash on launch, or a UI you can't actually use. This page exists so you don't waste twenty minutes finding that out the hard way — and so you know the realistic options instead.</p>
 
