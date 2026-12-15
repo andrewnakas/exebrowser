@@ -84,7 +84,7 @@ for (const f of sources) {
       '<div id="puzzlecanvascontain"><canvas id="puzzlecanvas" tabindex="0"></canvas></div>\n  <div id="statusbar"></div>');
   if (!main.includes("puzzlecanvascontain")) throw new Error(`${name}: page layout changed upstream; fit-mode rewrite failed`);
   const title = (head.match(/<title>(.*?), from/) || [, name])[1];
-  const html = `${head.replace(/<meta http-equiv[^>]*>/, '<meta charset="utf-8">').replace(/<title>.*?<\/title>/, `<title>${title}</title>`)}
+  const html = `${head.replace(/<html>/, '<html lang="en">').replace(/<meta http-equiv[^>]*>/, '<meta charset="utf-8">').replace(/<title>.*?<\/title>/, `<title>${title}</title>`)}
 <style>
 html, body { height: 100%; }
 body { margin: 0; background: #fff; color: #000; font-family: system-ui, sans-serif; display: flex; flex-direction: column; }
