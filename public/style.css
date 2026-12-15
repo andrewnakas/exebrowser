@@ -62,6 +62,10 @@ header h1, header .site-name {
   max-width: 640px;
   margin: 0.75rem auto 0;
   font-size: 1.05rem;
+  /* The homepage uses the tagline as its <h1>; keep it looking like the
+     plain paragraph it is on every other page. */
+  font-weight: 400;
+  letter-spacing: normal;
 }
 
 .site-nav {

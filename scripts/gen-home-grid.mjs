@@ -129,6 +129,14 @@ html = replaceRegion(html, "gridfilter", "\n" + filter);
 // what this site is for beyond the titles we happen to host.
 html = replaceRegion(html, "postergrid", '\n    <ul class="poster-grid">\n' + [byoCard(), ...playable.map(card)].join("\n") + "\n    </ul>\n    ");
 html = replaceRegion(html, "blogstrip", strip);
+// The meta description quotes the catalogue size. It said "44" long after the
+// shelf passed 160, so keep the number in step with the grid it describes.
+const DESC_COUNT = /(<meta name="description" content="[^"]*?)\b\d+( classic games and apps)/;
+if (DESC_COUNT.test(html)) {
+  html = html.replace(DESC_COUNT, `$1${playable.length}$2`);
+} else {
+  console.warn('homepage: meta description no longer says "<N> classic games and apps"; count not updated');
+}
 
 writeFileSync(INDEX, html, "utf8");
 console.log(
