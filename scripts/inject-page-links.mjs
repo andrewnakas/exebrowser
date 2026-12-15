@@ -143,11 +143,15 @@ const UNBLOCKED_CARD =
 // <h2> in <main>: "Play DOOM online…", "What is an .exe file?") as an h2.
 // Search engines read the H1 as the page's topic, so: demote the brand to a
 // <p class="site-name"> (styled exactly like the old header h1 in style.css)
-// and promote that first <h2> to the page's <h1>. Homepages keep the brand as
-// their H1. Guarded on the brand H1 being present, so a second run is a no-op.
+// and promote that first <h2> to the page's <h1>. Homepages used to keep the
+// brand as their H1, which told search engines nothing about what the site
+// does. The localised homepages now get the same treatment as every other
+// page (their "play classics in your browser" heading becomes the H1). The
+// English homepage is hand-maintained and carries its tagline as the H1, so it
+// has no brand H1 for this step to find. Guarded on the brand H1 being
+// present, so a second run is a no-op.
 const BRAND_H1 = "<h1>ExeBrowser</h1>";
 const BRAND_P = '<p class="site-name">ExeBrowser</p>';
-const HOME_RE = /^(?:[a-z]{2}(?:-[A-Z]{2})?\/)?index\.html$/;
 let headingFixed = 0;
 
 for (const { abs, label } of htmlFiles(ROOT)) {
@@ -155,7 +159,7 @@ for (const { abs, label } of htmlFiles(ROOT)) {
   const before = html;
 
   // ── 0. Topic heading becomes the H1 ──────────────────────────────────────
-  if (!HOME_RE.test(label) && html.includes(BRAND_H1) && (html.match(/<h1[\s>]/g) || []).length === 1) {
+  if (html.includes(BRAND_H1) && (html.match(/<h1[\s>]/g) || []).length === 1) {
     const mainAt = html.search(/<main[\s>]/);
     const h2At = mainAt < 0 ? -1 : html.indexOf("<h2", mainAt);
     const endAt = h2At < 0 ? -1 : html.indexOf("</h2>", h2At);
